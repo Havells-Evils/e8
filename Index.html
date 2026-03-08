@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUMINA · modern luxury dining</title>
+  <!-- Font & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* -------------------- RESET & VARIABLES -------------------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #faf3ea; /* soft cream base */
+      color: #1e3d4c; /* deep teal for text */
+      font-family: "Inter", sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "Playfair Display", serif;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    /* color palette */
+    :root {
+      --teal: #1e3d4c;
+      --ocean: #2b6f8c;
+      --cream: #faf3ea;
+      --terracotta: #e27d5f;
+      --sage: #8fa88e;
+      --wood-light: #e1cfb3;
+      --wood-dark: #b59e7c;
+      --shadow: rgba(30, 61, 76, 0.08);
+    }
+
+    /* wood texture (subtle) */
+    .wood-bg {
+      background: repeating-linear-gradient(45deg, rgba(181,158,124,0.1) 0px, rgba(181,158,124,0.1) 2px, rgba(225,207,179,0.2) 2px, rgba(225,207,179,0.2) 8px);
+      background-color: var(--cream);
+    }
+
+    /* buttons */
+    .btn {
+      display: inline-block;
+      background-color: transparent;
+      border: 2px solid var(--terracotta);
+      color: var(--terracotta);
+      padding: 0.9rem 2.2rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 40px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(226,125,95,0.1);
+    }
+
+    .btn:hover {
+      background-color: var(--terracotta);
+      color: var(--cream);
+      border-color: var(--terracotta);
+      box-shadow: 0 12px 24px rgba(226,125,95,0.25);
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background-color: var(--terracotta);
+      color: var(--cream);
+      border-color: var(--terracotta);
+    }
+
+    /* section spacing */
+    section {
+      padding: 5rem 1.5rem;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 2.5rem;
+      color: var(--teal);
+      position: relative;
+      display: inline-block;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 0;
+      width: 80px;
+      height: 3px;
+      background: var(--sage);
+      border-radius: 2px;
+    }
+
+    /* cards & imagery */
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 24px;
+      box-shadow: 0 20px 30px -10px var(--shadow);
+    }
+
+    /* -------------------- ANIMATED BACKGROUND (hero) -------------------- */
+    .hero {
+      position: relative;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background-color: var(--cream);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .floating-ingredients {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .ingredient {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      background: rgba(143, 168, 142, 0.2); /* sage */
+      border-radius: 60% 40% 70% 30%;
+      filter: blur(16px);
+      animation: float 18s infinite ease-in-out;
+    }
+
+    .ingredient:nth-child(1) { top: 15%; left: 8%; background: #e27d5f40; width: 110px; height: 110px; animation-duration: 22s; }
+    .ingredient:nth-child(2) { bottom: 20%; right: 12%; background: #2b6f8c30; width: 160px; height: 160px; animation-duration: 28s; filter: blur(20px); }
+    .ingredient:nth-child(3) { top: 40%; right: 20%; background: #8fa88e40; width: 130px; height: 130px; animation-duration: 20s; }
+    .ingredient:nth-child(4) { bottom: 10%; left: 18%; background: #e1cfb3; width: 140px; height: 140px; filter: blur(26px); animation-duration: 30s; }
+    .ingredient:nth-child(5) { top: 60%; left: 30%; background: #1e3d4c20; width: 100px; height: 100px; animation-duration: 16s; }
+
+    @keyframes float {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      33% { transform: translate(30px, -30px) rotate(120deg) scale(1.1); }
+      66% { transform: translate(-20px, 30px) rotate(240deg) scale(0.95); }
+      100% { transform: translate(0, 0) rotate(360deg) scale(1); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      max-width: 900px;
+      padding: 2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 10vw, 5.5rem);
+      line-height: 1.1;
+      color: var(--teal);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      color: #2b6f8c;
+      margin-bottom: 2.8rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* -------------------- STORY -------------------- */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .story-images {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+    .story-images img {
+      border-radius: 32px;
+      transition: transform 0.4s;
+    }
+    .story-images img:hover {
+      transform: scale(1.02);
+    }
+
+    /* -------------------- MENU SECTION -------------------- */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.5rem;
+      margin-bottom: 3rem;
+      justify-content: center;
+    }
+    .filter-btn {
+      background: none;
+      border: none;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--teal);
+      padding: 0.5rem 0;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      transition: 0.2s;
+      opacity: 0.7;
+    }
+    .filter-btn.active {
+      opacity: 1;
+      border-bottom-color: var(--terracotta);
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .dish-card {
+      background: white;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 15px 30px -10px var(--shadow);
+      transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      border: 1px solid rgba(143,168,142,0.2);
+      cursor: pointer;
+    }
+    .dish-card:hover {
+      transform: translateY(-12px) scale(1.01);
+      box-shadow: 0 30px 45px -12px #1e3d4c33;
+    }
+    .dish-img {
+      height: 200px;
+      background-color: var(--sage);
+    }
+    .dish-info {
+      padding: 1.8rem 1.5rem 1.8rem;
+    }
+    .dish-info h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+    }
+    .dish-info p {
+      color: #2b6f8c;
+      margin-bottom: 1.2rem;
+      font-size: 0.95rem;
+    }
+    .dish-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .price {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+    .reserve-small {
+      background: none;
+      border: 1.5px solid var(--sage);
+      color: var(--teal);
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .reserve-small:hover {
+      background: var(--sage);
+      color: white;
+    }
+
+    /* signature dish */
+    .signature-card {
+      display: flex;
+      flex-wrap: wrap;
+      background: white;
+      border-radius: 48px;
+      overflow: hidden;
+      box-shadow: 0 30px 40px -20px var(--shadow);
+    }
+    .signature-visual {
+      flex: 1 1 45%;
+      background: var(--sage);
+      min-height: 380px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      transition: transform 0.6s;
+    }
+    .signature-card:hover .signature-visual {
+      transform: rotateY(4deg) rotateX(2deg);
+    }
+    .signature-visual img {
+      border-radius: 0;
+      box-shadow: none;
+      max-width: 80%;
+      filter: drop-shadow(0 20px 20px rgba(0,0,0,0.1));
+    }
+    .signature-desc {
+      flex: 1 1 45%;
+      padding: 3rem;
+    }
+    .chef-note {
+      background: var(--cream);
+      padding: 1.2rem;
+      border-radius: 24px;
+      margin-top: 1.5rem;
+      border-left: 6px solid var(--terracotta);
+    }
+
+    /* gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+      grid-auto-flow: dense;
+    }
+    .gallery-item {
+      border-radius: 28px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+    }
+    .gallery-item:nth-child(2) { aspect-ratio: 1 / 1.3; }
+    .gallery-item:nth-child(5) { aspect-ratio: 1.3 / 1; }
+
+    /* testimonial carousel */
+    .testimonial-carousel {
+      display: flex;
+      gap: 2rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 1rem 0.5rem 2rem;
+      scrollbar-width: thin;
+    }
+    .testi-card {
+      flex: 0 0 340px;
+      scroll-snap-align: start;
+      background: white;
+      border-radius: 32px;
+      padding: 2rem 1.8rem;
+      box-shadow: 0 15px 25px -8px var(--shadow);
+      border: 1px solid #e1cfb3;
+    }
+    .stars { color: #e27d5f; margin: 1rem 0; }
+
+    /* reservation */
+    .reservation-form {
+      background: white;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 3rem;
+      border-radius: 56px;
+      box-shadow: 0 30px 40px -20px var(--shadow);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      border: 1px solid #d9c9b4;
+      border-radius: 48px;
+      font-family: inherit;
+      background: var(--cream);
+      transition: 0.2s;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--teal);
+    }
+
+    /* contact/footer */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+    .map-placeholder {
+      background: #b59e7c;
+      border-radius: 32px;
+      height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      background-image: url('https://images.unsplash.com/photo-1569336415962-a4bd9f69c07b?w=600&auto=format');
+      background-size: cover;
+    }
+    footer {
+      background: #1e3d4c0c;
+      border-top: 2px solid var(--wood-light);
+      padding: 3rem 1.5rem 2rem;
+    }
+    .footer-content {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 2.5rem;
+    }
+    .newsletter input[type="email"] {
+      border-radius: 48px 0 0 48px;
+      padding: 0.8rem;
+    }
+    .newsletter .btn {
+      border-radius: 0 48px 48px 0;
+      padding: 0.8rem 1.5rem;
+    }
+
+    /* mobile */
+    @media (max-width: 720px) {
+      .story-grid, .form-row, .contact-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 3rem; }
+      .signature-card { flex-direction: column; }
+    }
+
+    /* scroll reveal (simple) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: all 0.7s ease;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- fixed logo / nav (simple) -->
+  <nav style="position:fixed; top:0; left:0; width:100%; padding:1.2rem 2rem; z-index:100; background: rgba(250,243,234,0.7); backdrop-filter: blur(8px); display: flex; justify-content: space-between; align-items: center;">
+    <h3 style="font-size:1.8rem; color: var(--teal);"><i class="fas fa-utensils" style="color: var(--terracotta); margin-right: 8px;"></i>LUMINA</h3>
+    <div style="display: flex; gap: 2rem;">
+      <a href="#menu" style="color:var(--teal); text-decoration: none;">Menu</a>
+      <a href="#reservation" style="color:var(--teal); text-decoration: none;">Reserve</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="floating-ingredients">
+      <div class="ingredient"></div>
+      <div class="ingredient"></div>
+      <div class="ingredient"></div>
+      <div class="ingredient"></div>
+      <div class="ingredient"></div>
+    </div>
+    <div class="hero-content">
+      <h1>Where Flavor Meets Experience.</h1>
+      <p>Fresh ingredients, culinary creativity, and memorable moments — served daily.</p>
+      <div class="hero-buttons">
+        <a href="#menu" class="btn btn-primary">Explore Menu</a>
+        <a href="#reservation" class="btn">Reserve a Table</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY SECTION -->
+  <section class="reveal" id="story">
+    <div class="story-grid">
+      <div class="story-images">
+        <img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=400&auto=format" alt="chef at work" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1556910103-1c02745a2384?w=400&auto=format" alt="fresh ingredients" loading="lazy">
+      </div>
+      <div>
+        <h2 class="section-title">Our story</h2>
+        <p style="font-size: 1.2rem; margin-bottom: 1.5rem;">Inspired by the coast and the garden, Lumina brings together the purity of seasonal ingredients and the warmth of shared tables.</p>
+        <p style="color: #2b6f8c;">What started as a small kitchen dream is now a sanctuary for those who seek more than a meal — we offer a journey through flavor, crafted with patience and passion. Every plate tells a story of soil, sea, and human hands.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DYNAMIC MENU -->
+  <section id="menu" class="reveal">
+    <h2 class="section-title">Seasonal offerings</h2>
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="small">Small Plates</button>
+      <button class="filter-btn" data-filter="main">Main Dishes</button>
+      <button class="filter-btn" data-filter="dessert">Desserts</button>
+      <button class="filter-btn" data-filter="drink">Drinks</button>
+    </div>
+    <div class="menu-grid" id="menu-grid">
+      <!-- cards injected via JS, but static fallback for clarity (or built by js) -->
+    </div>
+  </section>
+
+  <!-- SIGNATURE DISH SHOWCASE -->
+  <section class="reveal wood-bg" style="border-radius: 80px 80px 0 0;">
+    <h2 class="section-title">Signature experience</h2>
+    <div class="signature-card">
+      <div class="signature-visual">
+        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&auto=format" alt="signature dish">
+      </div>
+      <div class="signature-desc">
+        <h3 style="font-size: 2rem;">Ocean & Earth</h3>
+        <p style="margin: 1rem 0;">Seared day-boat scallops, heirloom carrot purée, wild mushroom espuma, and sage brown butter.</p>
+        <p><strong>Recommended pairing:</strong> 2022 Chardonnay (Sonoma coast)</p>
+        <div class="chef-note">
+          <i class="fas fa-leaf" style="color: var(--sage);"></i> Chef’s note: "A tribute to the forest meeting the tide – umami, sweetness, and acidity in every bite."
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="reveal">
+    <h2 class="section-title">atmosphere</h2>
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400&auto=format" alt="restaurant interior"></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1552566624-52f8b3add1be?w=400&auto=format" alt="dining"></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&auto=format" alt="food plating"></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&auto=format" alt="kitchen"></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?w=400&auto=format" alt="cheers"></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS (carousel) -->
+  <section class="reveal">
+    <h2 class="section-title">Guest memories</h2>
+    <div class="testimonial-carousel" id="testiCarousel">
+      <!-- js will generate -->
+    </div>
+    <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 1rem;">
+      <button class="btn" id="prevTesti" style="padding: 0.6rem 1.8rem;"><i class="fas fa-arrow-left"></i></button>
+      <button class="btn" id="nextTesti" style="padding: 0.6rem 1.8rem;"><i class="fas fa-arrow-right"></i></button>
+    </div>
+  </section>
+
+  <!-- RESERVATION -->
+  <section id="reservation" class="reveal">
+    <h2 class="section-title">Reserve a table</h2>
+    <div class="reservation-form">
+      <form id="reserveForm">
+        <div class="form-row">
+          <input type="text" placeholder="Full name" required>
+          <input type="email" placeholder="Email address" required>
+        </div>
+        <div class="form-row">
+          <input type="tel" placeholder="Phone">
+          <select><option>2 guests</option><option>3 guests</option><option>4 guests</option><option>5+ guests</option></select>
+        </div>
+        <div class="form-row">
+          <input type="date" required>
+          <input type="time" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:1rem;">Complete reservation</button>
+        <p style="margin-top:1rem; font-size:0.9rem; color: var(--ocean);"><i class="fas fa-check-circle" style="color:var(--sage);"></i> We'll send a confirmation immediately</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- CONTACT + LOCATION -->
+  <section class="reveal">
+    <div class="contact-grid">
+      <div>
+        <h2 class="section-title">Visit us</h2>
+        <p><i class="fas fa-phone-alt" style="color:var(--terracotta);"></i> (212) 555 0198</p>
+        <p><i class="fas fa-envelope" style="color:var(--terracotta);"></i> hello@lumina.nyc</p>
+        <p><i class="fas fa-map-pin" style="color:var(--terracotta);"></i> 22 Bleeker St, New York, NY</p>
+        <div style="margin-top:2rem;"><input placeholder="Your message" style="border-radius:48px; padding:1rem;"> <button class="btn" style="margin-top:0.5rem;">Send</button></div>
+      </div>
+      <div class="map-placeholder"><span style="background:rgba(0,0,0,0.3); padding:0.5rem 1rem; border-radius:99px;">📍 open in maps</span></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="wood-bg">
+    <div class="footer-content">
+      <div><h3 style="font-size:2rem;">LUMINA</h3><p>since 2018 · modern plates</p></div>
+      <div><h4>Hours</h4><p>Mon–Thu 5pm–11pm<br>Fri–Sat 5pm–1am</p></div>
+      <div><h4>Links</h4><p><a href="#story" style="color:var(--teal);">Story</a><br><a href="#menu" style="color:var(--teal);">Menu</a></p></div>
+      <div class="newsletter">
+        <h4>Journal</h4>
+        <div style="display:flex;"><input type="email" placeholder="Your email"><button class="btn" style="padding:0 1rem;">→</button></div>
+        <div style="margin-top:1.5rem; font-size:1.5rem; display:flex; gap:1rem;">
+          <i class="fab fa-instagram" style="color:var(--terracotta);"></i>
+          <i class="fab fa-facebook" style="color:var(--teal);"></i>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:3rem; opacity:0.7;">© Lumina — a modern luxury dining experience</div>
+  </footer>
+
+  <script>
+    (function() {
+      // ---------- MENU DATA ----------
+      const dishes = [
+        { name: 'Charred octopus', desc: 'smoked paprika, preserved lemon, olive oil', price: 24, cat: 'small', img: 'https://images.unsplash.com/photo-1593510987047-7a9c65a0b48f?w=400&auto=format' },
+        { name: 'Wagyu tartare', desc: 'capers, quail yolk, sourdough crisp', price: 29, cat: 'small', img: 'https://images.unsplash.com/photo-1551024702-96c978fcd8cf?w=400&auto=format' },
+        { name: 'Seared scallops', desc: 'celery root, brown butter, apple', price: 42, cat: 'main', img: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=400&auto=format' },
+        { name: 'Herb-crusted lamb', desc: 'ragout of flageolet, rosemary jus', price: 48, cat: 'main', img: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=400&auto=format' },
+        { name: 'Olive oil cake', desc: 'citrus glaze, whipped crème fraîche', price: 16, cat: 'dessert', img: 'https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=400&auto=format' },
+        { name: 'Dark chocolate torte', desc: 'raspberry gel, pistachio', price: 18, cat: 'dessert', img: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=400&auto=format' },
+        { name: 'Smoked old fashioned', desc: 'bourbon, maple, angostura', price: 19, cat: 'drink', img: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=400&auto=format' },
+        { name: 'Garden spritz', desc: 'sage, cucumber, prosecco', price: 16, cat: 'drink', img: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=400&auto=format' }
+      ];
+
+      const menuGrid = document.getElementById('menu-grid');
+      function renderMenu(filter = 'all') {
+        menuGrid.innerHTML = '';
+        dishes.filter(d => filter === 'all' || d.cat === filter).forEach(d => {
+          const card = document.createElement('div');
+          card.className = 'dish-card';
+          card.innerHTML = `<div class="dish-img"><img src="${d.img}" alt="${d.name}" loading="lazy"></div>
+            <div class="dish-info"><h3>${d.name} <span class="price">$${d.price}</span></h3>
+            <p>${d.desc}</p><div class="dish-footer"><span></span><button class="reserve-small" onclick="alert('Reserve dish feature coming')">quick reserve</button></div></div>`;
+          menuGrid.appendChild(card);
+        });
+      }
+      renderMenu('all');
+
+      // filter buttons
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderMenu(btn.dataset.filter);
+        });
+      });
+
+      // ---------- TESTIMONIAL CAROUSEL ----------
+      const testimonials = [
+        { name: 'Elena R.', text: 'The tasting menu is a masterpiece. Each dish tells a story, and service is flawless.', rating: 5 },
+        { name: 'Marcus T.', text: 'Ambiance is warm and intimate. Best seafood in the city without being pretentious.', rating: 5 },
+        { name: 'Jasmine K.', text: 'We came for our anniversary – they made it unforgettable. The wine pairings are inspired.', rating: 5 },
+        { name: 'David L.', text: 'Finally a place that balances creativity and comfort. The octopus is out of this world.', rating: 4 }
+      ];
+      const carousel = document.getElementById('testiCarousel');
+      function fillTestimonials() {
+        carousel.innerHTML = '';
+        testimonials.forEach(t => {
+          const div = document.createElement('div');
+          div.className = 'testi-card';
+          div.innerHTML = `<div class="stars">${'★'.repeat(t.rating)}${'☆'.repeat(5-t.rating)}</div>
+          <p>"${t.text}"</p><h4 style="margin-top:1.2rem;">— ${t.name}</h4>`;
+          carousel.appendChild(div);
+        });
+      }
+      fillTestimonials();
+
+      // simple carousel scroll
+      document.getElementById('nextTesti').addEventListener('click', ()=>{
+        carousel.scrollBy({ left: 360, behavior: 'smooth' });
+      });
+      document.getElementById('prevTesti').addEventListener('click', ()=>{
+        carousel.scrollBy({ left: -360, behavior: 'smooth' });
+      });
+
+      // ---------- RESERVATION FORM ALERT ----------
+      document.getElementById('reserveForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('✨ Reservation request received! We’ll confirm shortly.');
+      });
+
+      // ---------- REVEAL ON SCROLL (intersection observer) ----------
+      const reveals = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('active');
+        });
+      }, { threshold: 0.2 });
+      reveals.forEach(el => observer.observe(el));
+
+      // manual active for hero already visible
+      document.querySelector('.hero').classList.add('active');
+    })();
+  </script>
+  <style>
+    /* ensure images inside dish cards fill */
+    .dish-img img { width:100%; height:100%; object-fit:cover; border-radius:0; }
+    .signature-visual img { border-radius: 0; }
+  </style>
+</body>
+</html>
